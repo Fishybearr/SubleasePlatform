@@ -1,0 +1,237 @@
+.commentSection {
+  width: 100%;
+  margin-top: 20px;
+  border-top: 2px solid #eee;
+  padding-top: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Heading */
+.heading {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+/* Add comment row */
+.newCommentRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.inputBox {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  font-size: 16px;
+}
+
+.postBtn {
+  background-color: #ee3f3c;
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.postBtn:hover {
+  background-color: #d72c2a;
+}
+
+/* ------- COMMENTS LOCKED MESSAGE (KEEP FROM TEAMMATES) ------- */
+.lockedMessage {
+  padding: 12px 15px;
+  background-color: #ffeaea;
+  border: 1px solid #ee3f3c;
+  color: #a02825;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Each comment card */
+.commentCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.commentContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.commentUser {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.commentText {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.replyBtn {
+  font-size: 14px;
+  color: #ee3f3c;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0;
+  align-self: flex-start;
+}
+.replyBtn:hover {
+  text-decoration: underline;
+}
+
+/* ------- THREAD INDENTATION (VERTICAL SPREAD) ------- */
+.replyBlock {
+  position: relative;
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.replyBlock .replyBlock {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  margin-top: 14px;
+  max-width: 100%;
+}
+
+/* Prevent overflow */
+.commentCard {
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* Reply Input */
+.replyInputRow {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 15px 20px;
+  width: calc(100% - 25px);
+  box-sizing: border-box;
+}
+
+.replyInput {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  font-size: 15px;
+}
+
+/* Highlight selected comment */
+.highlighted {
+  border: 2px solid #1ca7f7;
+  background-color: #b1dffa;
+  box-shadow: 0 0 8px rgba(0, 110, 255, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+
+.replyBlock .highlighted {
+  background-color: #b1dffa !important;
+}
+
+/* === YOUR CUSTOM STYLES FOR MENTION LINKS === */
+.underline {
+  text-decoration: underline;
+  color: #ee3f3c;
+  cursor: pointer;
+}
+
+.commentProfileLink {
+  color: #ee3f3c;
+  font-weight: 600;
+}
+
+.errorContainer {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.alertError {
+  color: #991b1b;
+  background-color: #fef2f2;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  border-style: solid;
+  border-color: #fecaca;
+  border-width: 1px;
+  /*width: 100%;*/
+  max-width: 300px;
+  box-sizing: border-box;
+  margin: 0 auto 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .replyBlock {
+    margin-left: 12px;
+    padding-left: 10px;
+    border-left: 1.5px solid #e2e2e2;
+    max-width: calc(100% - 12px);
+  }
+
+  .replyBlock .replyBlock {
+    margin-left: 0;
+    padding-left: 12px;
+    border-left: 1px solid #eee;
+    margin-top: 10px;
+  }
+
+  .replyInputRow {
+    margin-left: 15px;
+    width: calc(100% - 15px);
+  }
+
+  .commentCard {
+    padding: 8px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .replyInput {
+    font-size: 14px;
+  }
+
+  .postBtn {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
